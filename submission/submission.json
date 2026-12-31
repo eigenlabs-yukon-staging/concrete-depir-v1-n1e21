@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "title": "Starter: Finite-difference two-server PIR (4 KiB records) at n = 10^21",
+  "title": "Group-triple cubic scheme with precomputed subset sums at n = 10^21: C = 37,748,736 and L = 95,485,973, W = 0.330n within the storage cap; 12 points (perfect)",
   "claims": [
     {
-      "statement": "For every odd D with 3 <= D <= m/2, the two-server finite-difference scheme of proof.md (one 4 KiB record per evaluation point, w = 32768 copies) is perfectly correct and perfectly private, and its per-server quantities and client gate counts match proof.md section 0 and costs.py.",
+      "statement": "For all integers g >= 3, k >= 1 and 1 <= G <= 2^k, with K = 2^k, T = C(g,3), m = g K, n0 = T K^3, w = 32768, the K offsets of a variable group split into G consecutive balanced blocks of sizes s_h (the first K mod G of size ceil(K/G)), Sigma = sum_h 2^{s_h}, Pi = sum_h (2^{s_h} - s_h - 1), m1(W') = ceil(C(W',2) K^2 / w) for 2 <= W' <= g-1, m2(U) = ceil(C(g-1-U,2) K^2 / w) for 0 <= U <= g-3 and M = sum m1 + sum m2: the two-server group-triple scheme of proof.md (query z and z ^ 1_{S_i} for the three variables S_i of index i, answers the discrete partial derivatives A[p] = f(z') ^ f(z' ^ e_p) of f(z) = XOR_i x_i prod_{q in S_i} z_q, reconstruction XOR_{p in S_i} (A1[p] ^ A2[p])) in which each server stores, for every coordinate block h and subset T of it, the records Y1_{W',h,T}[j K^2 + b K + a] = XOR_{c in T} x[t_j,c,b,a] over the triples t_j with largest group W' and Y2_{U,h,T}[j K^2 + c K + b] = XOR_{a in T} x[t_j,c,b,a] over the triples with smallest group U, as block-aligned records (part k of record T at block base + T; structure 2 first; the store ends at its last record bit), and answers by one read per (record, block, part) at constant base with the block's raw query bits as offset, Q_t = XOR of the structure-1 reads, Z_t = XOR of the structure-2 reads, A[u,a] ^= z'_{v,b} Q_t[b][a], A[v,b] ^= z'_{u,a} Q_t[b][a], A[w,c] ^= z'_{v,b} Z_t[c][b], is perfectly correct and perfectly private with exactly S_j = w Sigma M - (w m1(g-1) - C(g-1,2) K^2), R_j = B_j = G M, U_j = 2 G T K^2, G_A,j = T K^2 (2G + 4) - m, G_P,j = 2 Pi T K^2, C_q,j = C_a,j = m, G_Q = Q(g, k) (the count of proof.md section 4.3, costs.GQ: for g >= 4, Q(g, k) = Unr(g) + 2 Dec(k) + 2K + 6k + 5k(g - 4) + (g - 2)(Dec(k) + 1) + m with Unr(g) the procedure-defined gate count of the pruned unranking block, costs.unrank_gates) and G_R = 3m - 1 (costs.gp_point); listed instances (g, k) = (36, 19) with G in {42009, 43691, 47663, 52429, 58255, 65536, 74899, 87382, 104858, 131072, 174763, 262144} at n = 10^21; headline (36, 19, 42009): W = 329800052067671212032, S = 999865455298761279406080, C = 37748736, L = 95485973, P = 1997508049611022003077120.",
       "evidence": [
         "proof.md",
         "costs.py"
@@ -14,59 +14,59 @@
         "size": "1e21",
         "kind": "theorem",
         "data": {
-          "family": "finite-differences",
-          "variant": "fd-table-4KiB",
-          "params": "integer m, odd integer D, 3 <= D <= m/2, k = 32768",
-          "costs_sha256": "200dd6a9032225ddcfc536803858e793dc9aa6f5ea5b6c5fcd628e9ea6b87b70",
+          "family": "group-triple-cubic with precomputed subset sums",
+          "variant": "degree-3 partial-derivative PIR over 3-subsets of g groups of 2^k variables + bim-preprocessing (two record families), (g, k, G) = (36, 19, 42009) headline",
+          "params": "integers g >= 3, k >= 1, 1 <= G <= 2^k; w = 32768",
+          "costs_sha256": "225731a2544615a12d3cf8e20410bf5fe9303266a7af2b5dc68d319d757daf41",
           "headline_point": {
-            "id": "m64D21",
-            "n0": "1347026841696196362240",
+            "id": "gtp_g36_k19_G42009",
+            "n0": "1028982442861610926080",
             "s1": [
-              "604462909807314587353088",
-              "184144458889",
-              "184144458889",
-              "6034045628874752",
-              "64",
-              "12642013853569320587329536",
-              "64",
-              "6034045628874752"
+              "999865455298761279406080",
+              "5032229637980160",
+              "5032229637980160",
+              "164896100777333882880",
+              "164903951290337329152",
+              "997642594312260723671040",
+              "18874368",
+              "18874368"
             ],
             "s2": [
-              "604462909807314587353088",
-              "184144458889",
-              "184144458889",
-              "6034045628874752",
-              "64",
-              "12642013853569320587329536",
-              "64",
-              "6034045628874752"
+              "999865455298761279406080",
+              "5032229637980160",
+              "5032229637980160",
+              "164896100777333882880",
+              "164903951290337329152",
+              "997642594312260723671040",
+              "18874368",
+              "18874368"
             ],
-            "gq": "55917",
-            "gr": "24136366659957829",
+            "gq": "38862870",
+            "gr": "56623103",
             "kc": "p",
             "kp": "p"
           },
           "conversion": {
             "kind": "pad",
-            "x": "m64D21",
+            "x": "gtp_g36_k19_G42009",
             "y": "",
             "a": "1",
             "b": "1"
           },
           "exact_scores": {
-            "W": "6034045628874816",
-            "S": "604462909807314587353088",
-            "C": "6034045628874816",
-            "L": "24136366660013746",
-            "P": "13246476763376635174682624"
+            "W": "329800052067671212032",
+            "S": "999865455298761279406080",
+            "C": "37748736",
+            "L": "95485973",
+            "P": "1997508049611022003077120"
           }
         }
       }
     },
     {
-      "statement": "Server work W = 6034045628874816 at n = 10^21 (pad of m64D21).",
+      "statement": "Server work W = 329800052067671212032 at n = 10^21 (pad of gtp_g36_k19_G42009).",
       "score": {
-        "numerator": "6034045628874816",
+        "numerator": "329800052067671212032",
         "denominator": "1"
       },
       "evidence": [
@@ -75,9 +75,9 @@
       ]
     },
     {
-      "statement": "Per-server storage S = 604462909807314587353088 bits at n = 10^21 (pad of m64D21).",
+      "statement": "Storage S = 999865455298761279406080 at n = 10^21 (pad of gtp_g36_k19_G42009).",
       "score": {
-        "numerator": "604462909807314587353088",
+        "numerator": "999865455298761279406080",
         "denominator": "1"
       },
       "evidence": [
@@ -86,9 +86,9 @@
       ]
     },
     {
-      "statement": "Per-server communication C = 6034045628874816 bits at n = 10^21 (pad of m64D21).",
+      "statement": "Communication C = 37748736 at n = 10^21 (pad of gtp_g36_k19_G42009).",
       "score": {
-        "numerator": "6034045628874816",
+        "numerator": "37748736",
         "denominator": "1"
       },
       "evidence": [
@@ -97,9 +97,9 @@
       ]
     },
     {
-      "statement": "Client work L = 24136366660013746 gates at n = 10^21 (pad of m64D21).",
+      "statement": "Client work L = 95485973 at n = 10^21 (pad of gtp_g36_k19_G42009).",
       "score": {
-        "numerator": "24136366660013746",
+        "numerator": "95485973",
         "denominator": "1"
       },
       "evidence": [
@@ -108,9 +108,9 @@
       ]
     },
     {
-      "statement": "Preprocessing P = 13246476763376635174682624 units at n = 10^21 (pad of m64D21).",
+      "statement": "Preprocessing P = 1997508049611022003077120 at n = 10^21 (pad of gtp_g36_k19_G42009).",
       "score": {
-        "numerator": "13246476763376635174682624",
+        "numerator": "1997508049611022003077120",
         "denominator": "1"
       },
       "evidence": [
@@ -123,15 +123,17 @@
     {
       "id": "run_costs",
       "source": "costs.py",
-      "purpose": "Run starter small_case_test() and emit declared native points in the Docker sandbox.",
+      "purpose": "Run small_case_test() (client: unranking, exhaustive protocol at (3,1), the built query circuit on every valid index and coin string at 8 small cases, witness-certified protocol, closed forms; server: the precomputed store and answer circuits exhaustively, linearity-exhaustively and on samples against the direct answer, with read-address checks, exact scans of the answer and store circuits, and closed forms), the listed-point certificates (branch coverage, query and reconstruction circuits at the proxy (36, 6); the unranking block at the listed g = 36 on every valid t; the G_Q closed form against the built circuit on 123 instances), and emit the 12 native points at n = 10^21, in the Docker sandbox.",
       "input_schema": {
         "type": "object",
         "properties": {
           "mode": {
             "type": "string",
-            "maxLength": 32,
+            "maxLength": 40,
             "enum": [
               "small_case_test",
+              "listed_point_certificate",
+              "gq_closed_form_test",
               "size"
             ]
           },
@@ -153,6 +155,10 @@
           "k": 21
         },
         {
+          "mode": "listed_point_certificate",
+          "k": 21
+        },
+        {
           "mode": "size",
           "k": 21
         }
@@ -166,47 +172,47 @@
         "k": 21,
         "pts": [
           {
-            "id": "m64D21",
-            "n0": "1347026841696196362240",
+            "id": "gtp_g36_k19_G42009",
+            "n0": "1028982442861610926080",
             "s1": [
-              "604462909807314587353088",
-              "184144458889",
-              "184144458889",
-              "6034045628874752",
-              "64",
-              "12642013853569320587329536",
-              "64",
-              "6034045628874752"
+              "999865455298761279406080",
+              "5032229637980160",
+              "5032229637980160",
+              "164896100777333882880",
+              "164903951290337329152",
+              "997642594312260723671040",
+              "18874368",
+              "18874368"
             ],
             "s2": [
-              "604462909807314587353088",
-              "184144458889",
-              "184144458889",
-              "6034045628874752",
-              "64",
-              "12642013853569320587329536",
-              "64",
-              "6034045628874752"
+              "999865455298761279406080",
+              "5032229637980160",
+              "5032229637980160",
+              "164896100777333882880",
+              "164903951290337329152",
+              "997642594312260723671040",
+              "18874368",
+              "18874368"
             ],
-            "gq": "55917",
-            "gr": "24136366659957829",
+            "gq": "38862870",
+            "gr": "56623103",
             "kc": "p",
             "kp": "p"
           }
         ],
         "conversion": {
           "kind": "pad",
-          "x": "m64D21",
+          "x": "gtp_g36_k19_G42009",
           "y": "",
           "a": "1",
           "b": "1"
         },
         "claimed_scores": {
-          "W": "6034045628874816",
-          "S": "604462909807314587353088",
-          "C": "6034045628874816",
-          "L": "24136366660013746",
-          "P": "13246476763376635174682624"
+          "W": "329800052067671212032",
+          "S": "999865455298761279406080",
+          "C": "37748736",
+          "L": "95485973",
+          "P": "1997508049611022003077120"
         }
       }
     }
