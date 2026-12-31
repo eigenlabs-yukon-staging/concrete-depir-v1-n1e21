@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "title": "Starter: Finite-difference two-server PIR (4 KiB records) at n = 10^21",
+  "title": "Cube tables up to the storage cap at n = 10^21: two-server PIR with W = 3.19e20 (0.319n) at C = 61,976,142, L = 154,989,115 (CGKS cube query, chained-table server, perfect)",
   "claims": [
     {
-      "statement": "For every odd D with 3 <= D <= m/2, the two-server finite-difference scheme of proof.md (one 4 KiB record per evaluation point, w = 32768 copies) is perfectly correct and perfectly private, and its per-server quantities and client gate counts match proof.md section 0 and costs.py.",
+      "statement": "For all integers alpha, beta >= 1 and d3 >= 2 with w = 32768 dividing d1*d3 and d2*d3 (d1 = 2^alpha, d2 = 2^beta, n0 = d1*d2*d3, D = d1 + d2 + d3, N_A = d1*d3/w, N_B = d2*d3/w), every composition (g^A_k) of d2 into K_A parts and every composition (g^B_k) of d1 into K_B parts such that K_A and K_B are odd and >= 3, every part is >= 1, and every part is >= 2 when K = 3 (given in costs.py as run-length lists), the two-server cube-tables PIR scheme of proof.md (CGKS d = 3 cube query; the contractions Y[a,c] = XOR_b s2_b x_abc and U[b,c] = XOR_a s1_a x_abc are each the XOR of K reads of chained XOR tables T_k[o] = Ysh + P_k + L_k(o), one table per group of query coordinates, read at constant base with offset the group's query bits; marginals P1, P2, P3 by AND/XOR chains) is perfectly correct and perfectly private, and its per-server quantities (with T = 1 + sum_k (2^{g_k} - 1) and m = sum of the odd-index parts of each composition: S_j = w (N_A T_A + N_B T_B), R_j = B_j = N_A K_A + N_B K_B, U_j = w R_j, G_A,j = w (N_A (K_A - 1) + N_B (K_B - 1)) + d1 (2 d3 - 1) + d2 (2 d3 - 1) + d3 (2 d1 - 1), G_P,j = w (N_A (T_A + m_A - 2) + N_B (T_B + m_B - 2)), C_q,j = C_a,j = D) and client gate counts (G_Q = F(d1-1) + F(d2-1) + F(d3-1) + D, G_R = D + RSEL(d1) + RSEL(d2) + RSEL(d3) + 2) are exactly as stated in proof.md section 0. costs.py computes them for every such parameter tuple (ct_costs, point) and builds every circuit for any such tuple (build_query, build_reconstruct, build_preprocess_batch, build_answer). Headline at n = 10^21: alpha = beta = 23, d3 = 14,210,855 (n0 = 1,000,000,020,040,877,342,720 >= 10^21, served by padding), copy A composition 13^64076 12^629635 (K_A = 693,711), copy B composition 13^645260 12^19 (K_B = 645,279): the pair returned by sigma_params(21, 'cap'), i.e. the W-minimal pair among two-size compositions (g+1)^a g^b per copy (g <= 24) with S <= max(1000 * 10^21, 10^14) = 10^24; W = 319240576466189494489, S = 999999579920171500830720, C = 61976142, L = 154989115, P = 2000999157953035207966720.",
       "evidence": [
         "proof.md",
         "costs.py"
@@ -14,59 +14,59 @@
         "size": "1e21",
         "kind": "theorem",
         "data": {
-          "family": "finite-differences",
-          "variant": "fd-table-4KiB",
-          "params": "integer m, odd integer D, 3 <= D <= m/2, k = 32768",
-          "costs_sha256": "200dd6a9032225ddcfc536803858e793dc9aa6f5ea5b6c5fcd628e9ea6b87b70",
+          "family": "cube-tables",
+          "variant": "ct-a23-b23-cap",
+          "params": "integers alpha >= 1, beta >= 1, d3 >= 2 with 32768 | 2^alpha * d3 and 32768 | 2^beta * d3; runsA = any composition of 2^beta and runsB = any composition of 2^alpha (run-length lists [(size, count), ...]) each with an odd number K >= 3 of parts, every part >= 1, and every part >= 2 when K = 3 (costs.ct_costs and check_odd_runs validate these conditions); headline: alpha = beta = 23, d3 = 14210855, runsA = ((13, 64076), (12, 629635)), runsB = ((13, 645260), (12, 19))",
+          "costs_sha256": "b977d6e4704f7a8c83e7f11d0000b1e654fbfbed1bfee47aace866b4d5cc96ba",
           "headline_point": {
-            "id": "m64D21",
-            "n0": "1347026841696196362240",
+            "id": "ct_a23_b23_cap_1e21",
+            "n0": "1000000020040877342720",
             "s1": [
-              "604462909807314587353088",
-              "184144458889",
-              "184144458889",
-              "6034045628874752",
-              "64",
-              "12642013853569320587329536",
-              "64",
-              "6034045628874752"
+              "999999579920171500830720",
+              "4871217340531200",
+              "4871217340531200",
+              "159620049814526361600",
+              "159620526651663132889",
+              "1000999578032863707136000",
+              "30988071",
+              "30988071"
             ],
             "s2": [
-              "604462909807314587353088",
-              "184144458889",
-              "184144458889",
-              "6034045628874752",
-              "64",
-              "12642013853569320587329536",
-              "64",
-              "6034045628874752"
+              "999999579920171500830720",
+              "4871217340531200",
+              "4871217340531200",
+              "159620049814526361600",
+              "159620526651663132889",
+              "1000999578032863707136000",
+              "30988071",
+              "30988071"
             ],
-            "gq": "55917",
-            "gr": "24136366659957829",
+            "gq": "61996961",
+            "gr": "92992154",
             "kc": "p",
             "kp": "p"
           },
           "conversion": {
             "kind": "pad",
-            "x": "m64D21",
+            "x": "ct_a23_b23_cap_1e21",
             "y": "",
             "a": "1",
             "b": "1"
           },
           "exact_scores": {
-            "W": "6034045628874816",
-            "S": "604462909807314587353088",
-            "C": "6034045628874816",
-            "L": "24136366660013746",
-            "P": "13246476763376635174682624"
+            "W": "319240576466189494489",
+            "S": "999999579920171500830720",
+            "C": "61976142",
+            "L": "154989115",
+            "P": "2000999157953035207966720"
           }
         }
       }
     },
     {
-      "statement": "Server work W = 6034045628874816 at n = 10^21 (pad of m64D21).",
+      "statement": "At grid size n = 10^21 (native point n0 = 1,000,000,020,040,877,342,720 >= 10^21, alpha = beta = 23, d3 = 14,210,855, compositions sigma_params(21, 'cap'), served by padding, rules 5.1), the scheme's server work max_j (32768 R_j + G_A,j) is exactly W = 319240576466189494489.",
       "score": {
-        "numerator": "6034045628874816",
+        "numerator": "319240576466189494489",
         "denominator": "1"
       },
       "evidence": [
@@ -75,9 +75,9 @@
       ]
     },
     {
-      "statement": "Per-server storage S = 604462909807314587353088 bits at n = 10^21 (pad of m64D21).",
+      "statement": "At grid size n = 10^21 (native point n0 = 1,000,000,020,040,877,342,720 >= 10^21, alpha = beta = 23, d3 = 14,210,855, compositions sigma_params(21, 'cap'), served by padding, rules 5.1), the scheme's storage max_j S_j is exactly S = 999999579920171500830720.",
       "score": {
-        "numerator": "604462909807314587353088",
+        "numerator": "999999579920171500830720",
         "denominator": "1"
       },
       "evidence": [
@@ -86,9 +86,9 @@
       ]
     },
     {
-      "statement": "Per-server communication C = 6034045628874816 bits at n = 10^21 (pad of m64D21).",
+      "statement": "At grid size n = 10^21 (native point n0 = 1,000,000,020,040,877,342,720 >= 10^21, alpha = beta = 23, d3 = 14,210,855, compositions sigma_params(21, 'cap'), served by padding, rules 5.1), the scheme's communication max_j (C_q,j + C_a,j) is exactly C = 61976142.",
       "score": {
-        "numerator": "6034045628874816",
+        "numerator": "61976142",
         "denominator": "1"
       },
       "evidence": [
@@ -97,9 +97,9 @@
       ]
     },
     {
-      "statement": "Client work L = 24136366660013746 gates at n = 10^21 (pad of m64D21).",
+      "statement": "At grid size n = 10^21 (native point n0 = 1,000,000,020,040,877,342,720 >= 10^21, alpha = beta = 23, d3 = 14,210,855, compositions sigma_params(21, 'cap'), served by padding, rules 5.1), the scheme's client gates G_Q + G_R is exactly L = 154989115.",
       "score": {
-        "numerator": "24136366660013746",
+        "numerator": "154989115",
         "denominator": "1"
       },
       "evidence": [
@@ -108,9 +108,9 @@
       ]
     },
     {
-      "statement": "Preprocessing P = 13246476763376635174682624 units at n = 10^21 (pad of m64D21).",
+      "statement": "At grid size n = 10^21 (native point n0 = 1,000,000,020,040,877,342,720 >= 10^21, alpha = beta = 23, d3 = 14,210,855, compositions sigma_params(21, 'cap'), served by padding, rules 5.1), the scheme's preprocessing max_j (S_j + G_P,j) is exactly P = 2000999157953035207966720.",
       "score": {
-        "numerator": "13246476763376635174682624",
+        "numerator": "2000999157953035207966720",
         "denominator": "1"
       },
       "evidence": [
@@ -123,7 +123,7 @@
     {
       "id": "run_costs",
       "source": "costs.py",
-      "purpose": "Run starter small_case_test() and emit declared native points in the Docker sandbox.",
+      "purpose": "client_test: decoder, query, range selector counts, functions and replacement scans; reconstruct_test: reconstruction counts, function and scans over real executions, full client circuits at the 10^9 reference instance (10, 10, 960), term-by-term server counts at all 8 listed points (n = 10^21), storage-budget optimality checks, and prints the listed points at 10^k (checker records; headline_scores = the cap point); server_test: preprocessing forms and counts per position (small and listed shapes), answer circuit with read nodes against the definition on random databases, chain and marginal replacement scans; size: the declared native points at n = 10^k.",
       "input_schema": {
         "type": "object",
         "properties": {
@@ -131,7 +131,9 @@
             "type": "string",
             "maxLength": 32,
             "enum": [
-              "small_case_test",
+              "client_test",
+              "reconstruct_test",
+              "server_test",
               "size"
             ]
           },
@@ -149,11 +151,15 @@
       },
       "initial_inputs": [
         {
-          "mode": "small_case_test",
+          "mode": "client_test",
           "k": 21
         },
         {
-          "mode": "size",
+          "mode": "reconstruct_test",
+          "k": 21
+        },
+        {
+          "mode": "server_test",
           "k": 21
         }
       ]
@@ -166,47 +172,47 @@
         "k": 21,
         "pts": [
           {
-            "id": "m64D21",
-            "n0": "1347026841696196362240",
+            "id": "ct_a23_b23_cap_1e21",
+            "n0": "1000000020040877342720",
             "s1": [
-              "604462909807314587353088",
-              "184144458889",
-              "184144458889",
-              "6034045628874752",
-              "64",
-              "12642013853569320587329536",
-              "64",
-              "6034045628874752"
+              "999999579920171500830720",
+              "4871217340531200",
+              "4871217340531200",
+              "159620049814526361600",
+              "159620526651663132889",
+              "1000999578032863707136000",
+              "30988071",
+              "30988071"
             ],
             "s2": [
-              "604462909807314587353088",
-              "184144458889",
-              "184144458889",
-              "6034045628874752",
-              "64",
-              "12642013853569320587329536",
-              "64",
-              "6034045628874752"
+              "999999579920171500830720",
+              "4871217340531200",
+              "4871217340531200",
+              "159620049814526361600",
+              "159620526651663132889",
+              "1000999578032863707136000",
+              "30988071",
+              "30988071"
             ],
-            "gq": "55917",
-            "gr": "24136366659957829",
+            "gq": "61996961",
+            "gr": "92992154",
             "kc": "p",
             "kp": "p"
           }
         ],
         "conversion": {
           "kind": "pad",
-          "x": "m64D21",
+          "x": "ct_a23_b23_cap_1e21",
           "y": "",
           "a": "1",
           "b": "1"
         },
         "claimed_scores": {
-          "W": "6034045628874816",
-          "S": "604462909807314587353088",
-          "C": "6034045628874816",
-          "L": "24136366660013746",
-          "P": "13246476763376635174682624"
+          "W": "319240576466189494489",
+          "S": "999999579920171500830720",
+          "C": "61976142",
+          "L": "154989115",
+          "P": "2000999157953035207966720"
         }
       }
     }
