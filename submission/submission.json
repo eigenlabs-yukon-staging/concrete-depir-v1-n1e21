@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "title": "Starter: Finite-difference two-server PIR (4 KiB records) at n = 10^21",
+  "title": "Quadric-cone PIR (Henzinger-Ragavan 2026) in 64-bit words + split download at n = 10^21: W = 0.0157n within S <= n; W = 1.34e17 (S = 1.18n), 1.55e17 (S = 1.033n)",
   "claims": [
     {
-      "statement": "For every odd D with 3 <= D <= m/2, the two-server finite-difference scheme of proof.md (one 4 KiB record per evaluation point, w = 32768 copies) is perfectly correct and perfectly private, and its per-server quantities and client gate counts match proof.md section 0 and costs.py.",
+      "statement": "For b = 64 and d in {46, 50, 54} (listed points qc46, qc50, qc54), the two-server quadric-cone scheme of proof.md (Henzinger-Ragavan 2026 section 6; decoding coefficients solved exactly and re-checked by costs.py; arithmetic modulo 2^64 - 1; 512 lanes of 64-bit words per 4 KiB block, 63 data bits per word) is perfectly correct and perfectly private for n0 = 63*512*2^d, and the split-download scheme half (proof.md Part H, n0 = 2w) is perfectly correct and private; their per-server quantities and client gate counts are exactly those of proof.md section 0 and Theorem H, as evaluated by costs.py point(d) and half_point(). At n = 10^21 the nominated direct sum (qc46, 427, half, 469807913098912) (headline) gives W = 15735336677040737466, S = 999989630630672465920 (within S <= n), C = 15735336677040717870, L = 78567030675948126754, P = 291501657175214923972608; the nominated direct sum (qc50, 12, qc54, 1) gives W = 154740256893043342, S = 1033017668127734890496; 2 copies of qc54 give W = 134127726170734700, S = 1180591620717411303424 (costs.NOMINATED_DIRECT_SUMS[21]).",
       "evidence": [
         "proof.md",
         "costs.py"
@@ -14,59 +14,145 @@
         "size": "1e21",
         "kind": "theorem",
         "data": {
-          "family": "finite-differences",
-          "variant": "fd-table-4KiB",
-          "params": "integer m, odd integer D, 3 <= D <= m/2, k = 32768",
-          "costs_sha256": "200dd6a9032225ddcfc536803858e793dc9aa6f5ea5b6c5fcd628e9ea6b87b70",
-          "headline_point": {
-            "id": "m64D21",
-            "n0": "1347026841696196362240",
-            "s1": [
-              "604462909807314587353088",
-              "184144458889",
-              "184144458889",
-              "6034045628874752",
-              "64",
-              "12642013853569320587329536",
-              "64",
-              "6034045628874752"
-            ],
-            "s2": [
-              "604462909807314587353088",
-              "184144458889",
-              "184144458889",
-              "6034045628874752",
-              "64",
-              "12642013853569320587329536",
-              "64",
-              "6034045628874752"
-            ],
-            "gq": "55917",
-            "gr": "24136366659957829",
-            "kc": "p",
-            "kp": "p"
-          },
+          "family": "hybrid-quadric-cone-split-download",
+          "variant": "quadric-cone-ones-complement-64 + split-download-4KiB",
+          "params": "quadric cone b = 64, d in {46, 50, 54} (512 words per block, n0 = 63*512*2^d) and split download half (n0 = 2w)",
+          "costs_sha256": "dbc7f82745dc90ef1723c4dd9d2e21f93c42c0827ca259617a0bfcc95e1b9bec",
           "conversion": {
-            "kind": "pad",
-            "x": "m64D21",
-            "y": "",
-            "a": "1",
-            "b": "1"
+            "kind": "direct_sum",
+            "x": "qc46",
+            "y": "half",
+            "a": "427",
+            "b": "469807913098912"
           },
           "exact_scores": {
-            "W": "6034045628874816",
-            "S": "604462909807314587353088",
-            "C": "6034045628874816",
-            "L": "24136366660013746",
-            "P": "13246476763376635174682624"
-          }
+            "W": "15735336677040737466",
+            "S": "999989630630672465920",
+            "C": "15735336677040717870",
+            "L": "78567030675948126754",
+            "P": "291501657175214923972608"
+          },
+          "headline_points": [
+            {
+              "id": "qc46",
+              "n0": "2269814212194729984",
+              "s1": [
+                "2305843009213693952",
+                "24347665728",
+                "24347665728",
+                "797824310575104",
+                "46",
+                "680331774109096607744",
+                "46",
+                "797824310575104"
+              ],
+              "s2": [
+                "2305843009213693952",
+                "24347665728",
+                "24347665728",
+                "797824310575104",
+                "46",
+                "680331774109096607744",
+                "46",
+                "797824310575104"
+              ],
+              "gq": "46",
+              "gr": "3213004353254559",
+              "kc": "p",
+              "kp": "p"
+            },
+            {
+              "id": "qc50",
+              "n0": "36317027395115679744",
+              "s1": [
+                "36893488147419103232",
+                "222972599812",
+                "222972599812",
+                "7306366150639616",
+                "50",
+                "11835315705541587632128",
+                "50",
+                "7306366150639616"
+              ],
+              "s2": [
+                "36893488147419103232",
+                "222972599812",
+                "222972599812",
+                "7306366150639616",
+                "50",
+                "11835315705541587632128",
+                "50",
+                "7306366150639616"
+              ],
+              "gq": "50",
+              "gr": "29424254588653821",
+              "kc": "p",
+              "kp": "p"
+            },
+            {
+              "id": "qc54",
+              "n0": "581072438321850875904",
+              "s1": [
+                "590295810358705651712",
+                "2046626681072",
+                "2046626681072",
+                "67063863085367296",
+                "54",
+                "204565168405402072645632",
+                "54",
+                "67063863085367296"
+              ],
+              "s2": [
+                "590295810358705651712",
+                "2046626681072",
+                "2046626681072",
+                "67063863085367296",
+                "54",
+                "204565168405402072645632",
+                "54",
+                "67063863085367296"
+              ],
+              "gq": "54",
+              "gr": "270080104890419195",
+              "kc": "p",
+              "kp": "p"
+            },
+            {
+              "id": "half",
+              "n0": "65536",
+              "s1": [
+                "32768",
+                "1",
+                "1",
+                "32768",
+                "0",
+                "0",
+                "0",
+                "32768"
+              ],
+              "s2": [
+                "32768",
+                "1",
+                "1",
+                "32768",
+                "0",
+                "0",
+                "0",
+                "32768"
+              ],
+              "gq": "0",
+              "gr": "164309",
+              "kc": "p",
+              "kp": "p"
+            }
+          ]
         }
       }
     },
     {
-      "statement": "Server work W = 6034045628874816 at n = 10^21 (pad of m64D21).",
+      "statement": "Server work W = 15735336677040737466 at n = 10^21 (direct sum (qc46, 427, half, 469807913098912)).",
       "score": {
-        "numerator": "6034045628874816",
+        "numerator": "15735336677040737466",
         "denominator": "1"
       },
       "evidence": [
@@ -75,9 +161,9 @@
       ]
     },
     {
-      "statement": "Per-server storage S = 604462909807314587353088 bits at n = 10^21 (pad of m64D21).",
+      "statement": "Per-server storage S = 999989630630672465920 bits at n = 10^21 (same direct sum; within the S <= n budget).",
       "score": {
-        "numerator": "604462909807314587353088",
+        "numerator": "999989630630672465920",
         "denominator": "1"
       },
       "evidence": [
@@ -86,9 +172,9 @@
       ]
     },
     {
-      "statement": "Per-server communication C = 6034045628874816 bits at n = 10^21 (pad of m64D21).",
+      "statement": "Per-server communication C = 15735336677040717870 bits at n = 10^21 (same direct sum).",
       "score": {
-        "numerator": "6034045628874816",
+        "numerator": "15735336677040717870",
         "denominator": "1"
       },
       "evidence": [
@@ -97,9 +183,9 @@
       ]
     },
     {
-      "statement": "Client work L = 24136366660013746 gates at n = 10^21 (pad of m64D21).",
+      "statement": "Client work L = 78567030675948126754 gates at n = 10^21 (same direct sum).",
       "score": {
-        "numerator": "24136366660013746",
+        "numerator": "78567030675948126754",
         "denominator": "1"
       },
       "evidence": [
@@ -108,9 +194,9 @@
       ]
     },
     {
-      "statement": "Preprocessing P = 13246476763376635174682624 units at n = 10^21 (pad of m64D21).",
+      "statement": "Preprocessing P = 291501657175214923972608 units at n = 10^21 (same direct sum).",
       "score": {
-        "numerator": "13246476763376635174682624",
+        "numerator": "291501657175214923972608",
         "denominator": "1"
       },
       "evidence": [
@@ -123,7 +209,7 @@
     {
       "id": "run_costs",
       "source": "costs.py",
-      "purpose": "Run starter small_case_test() and emit declared native points in the Docker sandbox.",
+      "purpose": "Run small_case_test() (decoding identity, closed forms vs builders, whole-protocol simulation, value-level padding scans, honest-operand spans at d = 46, 50, 54 modulo the primes of 2^64 - 1, b = 64 witness certificates, decoder witnesses, split-download reconstruction) and emit the declared native points and the two nominated n = 10^21 direct sums in the Docker sandbox.",
       "input_schema": {
         "type": "object",
         "properties": {
@@ -166,47 +252,131 @@
         "k": 21,
         "pts": [
           {
-            "id": "m64D21",
-            "n0": "1347026841696196362240",
+            "id": "qc46",
+            "n0": "2269814212194729984",
             "s1": [
-              "604462909807314587353088",
-              "184144458889",
-              "184144458889",
-              "6034045628874752",
-              "64",
-              "12642013853569320587329536",
-              "64",
-              "6034045628874752"
+              "2305843009213693952",
+              "24347665728",
+              "24347665728",
+              "797824310575104",
+              "46",
+              "680331774109096607744",
+              "46",
+              "797824310575104"
             ],
             "s2": [
-              "604462909807314587353088",
-              "184144458889",
-              "184144458889",
-              "6034045628874752",
-              "64",
-              "12642013853569320587329536",
-              "64",
-              "6034045628874752"
+              "2305843009213693952",
+              "24347665728",
+              "24347665728",
+              "797824310575104",
+              "46",
+              "680331774109096607744",
+              "46",
+              "797824310575104"
             ],
-            "gq": "55917",
-            "gr": "24136366659957829",
+            "gq": "46",
+            "gr": "3213004353254559",
+            "kc": "p",
+            "kp": "p"
+          },
+          {
+            "id": "qc50",
+            "n0": "36317027395115679744",
+            "s1": [
+              "36893488147419103232",
+              "222972599812",
+              "222972599812",
+              "7306366150639616",
+              "50",
+              "11835315705541587632128",
+              "50",
+              "7306366150639616"
+            ],
+            "s2": [
+              "36893488147419103232",
+              "222972599812",
+              "222972599812",
+              "7306366150639616",
+              "50",
+              "11835315705541587632128",
+              "50",
+              "7306366150639616"
+            ],
+            "gq": "50",
+            "gr": "29424254588653821",
+            "kc": "p",
+            "kp": "p"
+          },
+          {
+            "id": "qc54",
+            "n0": "581072438321850875904",
+            "s1": [
+              "590295810358705651712",
+              "2046626681072",
+              "2046626681072",
+              "67063863085367296",
+              "54",
+              "204565168405402072645632",
+              "54",
+              "67063863085367296"
+            ],
+            "s2": [
+              "590295810358705651712",
+              "2046626681072",
+              "2046626681072",
+              "67063863085367296",
+              "54",
+              "204565168405402072645632",
+              "54",
+              "67063863085367296"
+            ],
+            "gq": "54",
+            "gr": "270080104890419195",
+            "kc": "p",
+            "kp": "p"
+          },
+          {
+            "id": "half",
+            "n0": "65536",
+            "s1": [
+              "32768",
+              "1",
+              "1",
+              "32768",
+              "0",
+              "0",
+              "0",
+              "32768"
+            ],
+            "s2": [
+              "32768",
+              "1",
+              "1",
+              "32768",
+              "0",
+              "0",
+              "0",
+              "32768"
+            ],
+            "gq": "0",
+            "gr": "164309",
             "kc": "p",
             "kp": "p"
           }
         ],
         "conversion": {
-          "kind": "pad",
-          "x": "m64D21",
-          "y": "",
-          "a": "1",
-          "b": "1"
+          "kind": "direct_sum",
+          "x": "qc46",
+          "y": "half",
+          "a": "427",
+          "b": "469807913098912"
         },
         "claimed_scores": {
-          "W": "6034045628874816",
-          "S": "604462909807314587353088",
-          "C": "6034045628874816",
-          "L": "24136366660013746",
-          "P": "13246476763376635174682624"
+          "W": "15735336677040737466",
+          "S": "999989630630672465920",
+          "C": "15735336677040717870",
+          "L": "78567030675948126754",
+          "P": "291501657175214923972608"
         }
       }
     }
