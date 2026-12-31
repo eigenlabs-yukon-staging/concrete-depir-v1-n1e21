@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "title": "Starter: Finite-difference two-server PIR (4 KiB records) at n = 10^21",
+  "title": "Split full download at n = 10^21: S = P = n/2 (the storage floor), W = n/2, perfect two-server PIR",
   "claims": [
     {
-      "statement": "For every odd D with 3 <= D <= m/2, the two-server finite-difference scheme of proof.md (one 4 KiB record per evaluation point, w = 32768 copies) is perfectly correct and perfectly private, and its per-server quantities and client gate counts match proof.md section 0 and costs.py.",
+      "statement": "For every integer n0 >= 2, with h = ceil(n0/2), the two-server split-download PIR scheme of proof.md (server 2 stores the low half x[0, h) and server 1 the high half x[h, n0), as allowed by rules section 2 'the two structures may differ'; the queries are empty; each server reads all its blocks at constant addresses and sends its stored half; the client outputs bit i of (a_2 || a_1) with the range selector RSEL(n0)) is perfectly correct and perfectly private, and its per-server quantities (S_1 = n0 - h, S_2 = h, R_j = B_j = ceil(S_j/32768), U_j = S_j, G_A,j = 0, G_P,j = 0, C_q,j = 0, C_a,j = S_j) and client gate counts (G_Q = 0, G_R = RSEL(n0) = 2 n0 + 2G - 3 + F(2^lambda - 1) - [n0 mod 2^lambda = 1], lambda = ceil(bitlen(n0 - 1)/2), G = ceil(n0/2^lambda), F the range-decoder count of proof.md section 4.1) are exactly as stated in proof.md section 0. costs.py computes them for every such n0 (sd_costs, point) and builds every circuit for any such n0 (build_answer, build_reconstruct). Headline (scored at this n = 10^21 board): n0 = 10^21.",
       "evidence": [
         "proof.md",
         "costs.py"
@@ -14,59 +14,59 @@
         "size": "1e21",
         "kind": "theorem",
         "data": {
-          "family": "finite-differences",
-          "variant": "fd-table-4KiB",
-          "params": "integer m, odd integer D, 3 <= D <= m/2, k = 32768",
-          "costs_sha256": "200dd6a9032225ddcfc536803858e793dc9aa6f5ea5b6c5fcd628e9ea6b87b70",
+          "family": "split-download",
+          "variant": "sd",
+          "params": "integer n0 >= 2 (Python int; costs.sd_costs validates type and range); h = ceil(n0/2); headline n0 = 10^21",
+          "costs_sha256": "2e5f01b9e1ad6292ae26f670c513d9549c35e7d5e3186b70d302e3d60831e098",
           "headline_point": {
-            "id": "m64D21",
-            "n0": "1347026841696196362240",
+            "id": "sd_1e21",
+            "n0": "1000000000000000000000",
             "s1": [
-              "604462909807314587353088",
-              "184144458889",
-              "184144458889",
-              "6034045628874752",
-              "64",
-              "12642013853569320587329536",
-              "64",
-              "6034045628874752"
+              "500000000000000000000",
+              "15258789062500000",
+              "15258789062500000",
+              "500000000000000000000",
+              "0",
+              "0",
+              "0",
+              "500000000000000000000"
             ],
             "s2": [
-              "604462909807314587353088",
-              "184144458889",
-              "184144458889",
-              "6034045628874752",
-              "64",
-              "12642013853569320587329536",
-              "64",
-              "6034045628874752"
+              "500000000000000000000",
+              "15258789062500000",
+              "15258789062500000",
+              "500000000000000000000",
+              "0",
+              "0",
+              "0",
+              "500000000000000000000"
             ],
-            "gq": "55917",
-            "gr": "24136366659957829",
+            "gq": "0",
+            "gr": "2000000000092567794551",
             "kc": "p",
             "kp": "p"
           },
           "conversion": {
             "kind": "pad",
-            "x": "m64D21",
+            "x": "sd_1e21",
             "y": "",
             "a": "1",
             "b": "1"
           },
           "exact_scores": {
-            "W": "6034045628874816",
-            "S": "604462909807314587353088",
-            "C": "6034045628874816",
-            "L": "24136366660013746",
-            "P": "13246476763376635174682624"
+            "W": "500000000000000000000",
+            "S": "500000000000000000000",
+            "C": "500000000000000000000",
+            "L": "2000000000092567794551",
+            "P": "500000000000000000000"
           }
         }
       }
     },
     {
-      "statement": "Server work W = 6034045628874816 at n = 10^21 (pad of m64D21).",
+      "statement": "At grid size n = 10^21 (native point n0 = 10^21, used unchanged, rules 5.1), the scheme's server work max_j (32768 R_j + G_A,j) is exactly W = 500000000000000000000.",
       "score": {
-        "numerator": "6034045628874816",
+        "numerator": "500000000000000000000",
         "denominator": "1"
       },
       "evidence": [
@@ -75,9 +75,9 @@
       ]
     },
     {
-      "statement": "Per-server storage S = 604462909807314587353088 bits at n = 10^21 (pad of m64D21).",
+      "statement": "At grid size n = 10^21 (native point n0 = 10^21, used unchanged, rules 5.1), the scheme's storage max_j S_j is exactly S = 500000000000000000000.",
       "score": {
-        "numerator": "604462909807314587353088",
+        "numerator": "500000000000000000000",
         "denominator": "1"
       },
       "evidence": [
@@ -86,9 +86,9 @@
       ]
     },
     {
-      "statement": "Per-server communication C = 6034045628874816 bits at n = 10^21 (pad of m64D21).",
+      "statement": "At grid size n = 10^21 (native point n0 = 10^21, used unchanged, rules 5.1), the scheme's communication max_j (C_q,j + C_a,j) is exactly C = 500000000000000000000.",
       "score": {
-        "numerator": "6034045628874816",
+        "numerator": "500000000000000000000",
         "denominator": "1"
       },
       "evidence": [
@@ -97,9 +97,9 @@
       ]
     },
     {
-      "statement": "Client work L = 24136366660013746 gates at n = 10^21 (pad of m64D21).",
+      "statement": "At grid size n = 10^21 (native point n0 = 10^21, used unchanged, rules 5.1), the scheme's client gates G_Q + G_R is exactly L = 2000000000092567794551.",
       "score": {
-        "numerator": "24136366660013746",
+        "numerator": "2000000000092567794551",
         "denominator": "1"
       },
       "evidence": [
@@ -108,9 +108,9 @@
       ]
     },
     {
-      "statement": "Preprocessing P = 13246476763376635174682624 units at n = 10^21 (pad of m64D21).",
+      "statement": "At grid size n = 10^21 (native point n0 = 10^21, used unchanged, rules 5.1), the scheme's preprocessing max_j (S_j + G_P,j) is exactly P = 500000000000000000000.",
       "score": {
-        "numerator": "13246476763376635174682624",
+        "numerator": "500000000000000000000",
         "denominator": "1"
       },
       "evidence": [
@@ -123,7 +123,7 @@
     {
       "id": "run_costs",
       "source": "costs.py",
-      "purpose": "Run starter small_case_test() and emit declared native points in the Docker sandbox.",
+      "purpose": "client_test: range decoder and range selector counts, functions and exhaustive replacement scans; protocol_test: answer circuits with read nodes against the stored halves (small n0 and n0 spanning several blocks), reconstruction count, function and replacement scan over every protocol execution for n0 <= 12, whole protocol on random databases, counts at all 16 listed points, and prints the listed point at 10^k (k = 21 here) (checker record); size: the declared native point at n = 10^k.",
       "input_schema": {
         "type": "object",
         "properties": {
@@ -131,6 +131,8 @@
             "type": "string",
             "maxLength": 32,
             "enum": [
+              "client_test",
+              "protocol_test",
               "small_case_test",
               "size"
             ]
@@ -149,11 +151,11 @@
       },
       "initial_inputs": [
         {
-          "mode": "small_case_test",
+          "mode": "client_test",
           "k": 21
         },
         {
-          "mode": "size",
+          "mode": "protocol_test",
           "k": 21
         }
       ]
@@ -166,47 +168,47 @@
         "k": 21,
         "pts": [
           {
-            "id": "m64D21",
-            "n0": "1347026841696196362240",
+            "id": "sd_1e21",
+            "n0": "1000000000000000000000",
             "s1": [
-              "604462909807314587353088",
-              "184144458889",
-              "184144458889",
-              "6034045628874752",
-              "64",
-              "12642013853569320587329536",
-              "64",
-              "6034045628874752"
+              "500000000000000000000",
+              "15258789062500000",
+              "15258789062500000",
+              "500000000000000000000",
+              "0",
+              "0",
+              "0",
+              "500000000000000000000"
             ],
             "s2": [
-              "604462909807314587353088",
-              "184144458889",
-              "184144458889",
-              "6034045628874752",
-              "64",
-              "12642013853569320587329536",
-              "64",
-              "6034045628874752"
+              "500000000000000000000",
+              "15258789062500000",
+              "15258789062500000",
+              "500000000000000000000",
+              "0",
+              "0",
+              "0",
+              "500000000000000000000"
             ],
-            "gq": "55917",
-            "gr": "24136366659957829",
+            "gq": "0",
+            "gr": "2000000000092567794551",
             "kc": "p",
             "kp": "p"
           }
         ],
         "conversion": {
           "kind": "pad",
-          "x": "m64D21",
+          "x": "sd_1e21",
           "y": "",
           "a": "1",
           "b": "1"
         },
         "claimed_scores": {
-          "W": "6034045628874816",
-          "S": "604462909807314587353088",
-          "C": "6034045628874816",
-          "L": "24136366660013746",
-          "P": "13246476763376635174682624"
+          "W": "500000000000000000000",
+          "S": "500000000000000000000",
+          "C": "500000000000000000000",
+          "L": "2000000000092567794551",
+          "P": "500000000000000000000"
         }
       }
     }
