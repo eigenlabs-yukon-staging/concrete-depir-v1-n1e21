@@ -1,4 +1,4 @@
-"""Cost script of the starter submission: finite differences with 4 KiB records (rules.md revision 6.4).
+"""Cost script: finite differences with 4 KiB records (rules.md revision 6.4); the starter's theorem at the instances (60, 23), (58, 23), (55, 21), (57, 25), (11, 5), (7, 3) and three nominated direct sums at n = 10^21.
 
 Standard library only, exact integers, deterministic. It evaluates exactly the expressions of the cost theorem in
 proof.md (§5) and lists the native points of the submission. G_Q is a procedure-defined count (rules §3, §8): the
@@ -590,12 +590,82 @@ def colex_subsets(m, D):
 
 
 # Exhaustive small cases (every rank s in [0, C(m, D)) AND every mask z in {0, 1}^m is evaluated):
-# covers 100% of construction lines/branches of build_unrank used across all 31 listed points, including
-# multi-step Rule 4b ((14, 7)) and interval/block hull collapses ((15, 3)).
-SMALL_CASES = [(6, 3), (7, 3), (8, 3), (9, 3), (10, 3), (10, 5), (11, 3), (11, 5), (14, 7), (15, 3)]
+# covers 100% of construction lines/branches/instructions of build_unrank used across the listed points,
+# including multi-step Rule 4b ((14, 7)), interval/block hull collapses ((15, 3)) and the msb-only hand-over of
+# Rule 4b ((18, 5)).
+SMALL_CASES = [(6, 3), (7, 3), (8, 3), (9, 3), (10, 3), (10, 5), (11, 3), (11, 5), (14, 7), (15, 3), (18, 5)]
+
+# Small cases evaluated exhaustively through the cone split of proof.md section 4.3 (every rank s, and every
+# mask z covered by the two constant masks z = 0...0 and z = 1...1 after a structural check that q2_p depends on
+# z only through z_p and that v does not depend on z at all).  (18, 5) is the smallest instance that executes
+# the msb-only bookkeeping of Rule 4b (`new_msb[t] = r4b_applied[t + 1]`) used by the large listed instances.
+CONE_SPLIT_CASES = [(18, 5)]
+
+
+def _input_cones(c, outputs):
+    """For each output literal, the set of input wires in its cone (by graph traversal of the built circuit)."""
+    memo = {}
+    inputs = set(c.inputs)
+
+    def cone(u):
+        if u < 0:
+            return frozenset()
+        if u in memo:
+            return memo[u]
+        stack, seen, found = [u], set(), set()
+        while stack:
+            x = stack.pop()
+            if x < 0 or x in seen:
+                continue
+            seen.add(x)
+            if x in inputs:
+                found.add(x)
+                continue
+            node = c.nodes[x]
+            if node[0] == "g":
+                stack.extend((node[2], node[3]))
+            elif node[0] == "not":
+                stack.append(node[1])
+        memo[u] = frozenset(found)
+        return memo[u]
+    return [cone(o) for o in outputs]
+
+
+def cone_split_test(m, D):
+    """Exhaustive test of build_query(m, D) on every valid input (s, z) by the cone split (proof.md section 4.3):
+    (a) structurally, the cone of every v_p contains no z wire, and the cone of q2_p contains exactly one z wire,
+    z_p; (b) the circuit is evaluated, bit-sliced over all C(m, D) ranks, with z = 0^m and with z = 1^m, and v, q2
+    are compared with 1_S and z XOR 1_S.  By (a), the value of every output at any (s, z) equals its value at
+    (s, z_p 1^m) or (s, 0^m), so (b) covers every (s, z)."""
+    check_unrank_invariant(m, D)
+    subsets = colex_subsets(m, D)
+    for s_value, S in enumerate(subsets):
+        assert sum(comb(ct, t) for t, ct in enumerate(S, start=1)) == s_value
+    c, s, z, v, q2 = build_query(m, D)
+    assert c.size(q2 + v) == Q(m, D)
+    zset = set(z)
+    cones = _input_cones(c, v + q2)
+    for p in range(m):
+        assert not (cones[p] & zset), ("v depends on z", m, D, p)
+        assert (cones[m + p] & zset) == {z[p]}, ("q2 cone", m, D, p)
+    cnt = len(subsets)
+    full = (1 << cnt) - 1
+    columns = []
+    for bi in range(len(s)):
+        columns.append(sum(1 << sv for sv in range(cnt) if (sv >> bi) & 1))
+    checked = 0
+    for zfill in (0, full):
+        outs, _ = evaluate_sliced(c, columns + [zfill] * m, v + q2)
+        for p in range(m):
+            want_v = sum(1 << sv for sv in range(cnt) if p in subsets[sv])
+            assert outs[p] == want_v, ("v", m, D, p)
+            assert outs[m + p] == want_v ^ zfill, ("q2", m, D, p)
+            checked += 2 * cnt
+    return checked
 
 # Supplementary high-degree / launch-scale functional checks (not claimed for §8.5 branch coverage).
-REGIME_CASES = [(16, 5), (18, 9), (20, 7), (23, 5), (27, 11), (40, 17), (46, 13), (65, 29), (74, 25)]
+REGIME_CASES = [(16, 5), (18, 9), (20, 7), (23, 5), (27, 11), (40, 17), (46, 13), (65, 29), (74, 25),
+                (55, 21), (57, 25), (58, 23), (60, 23), (11, 5)]
 
 
 def _rep_bits(val, width, times):
@@ -721,12 +791,12 @@ def small_case_test(cases=SMALL_CASES, regime_cases=None, verbose=False):
       3. When `cases` is the default `SMALL_CASES`, verifies `branch_coverage_report()` (0 rule-level
          tags in `PARAMS` missed by the exhaustive cases alone).
 
-    The 10 default `SMALL_CASES` exhaustively cover 100% of rule-level tags, source lines, and Python
-    bytecode instructions in `build_unrank`/`build_query` used across all listed points (no branch
-    coverage is claimed from `REGIME_CASES`).
+    The 11 default `SMALL_CASES` (the last, (18, 5), through `cone_split_test`) exhaustively cover 100% of
+    rule-level tags, source lines, and Python bytecode instructions in `build_unrank`/`build_query` used
+    across all listed points (no branch coverage is claimed from `REGIME_CASES`).
     When `cases` is the default `SMALL_CASES` (or `regime_cases` is supplied explicitly), also runs
-    supplementary functional checks on `REGIME_CASES` (205 to 239 deduplicated deterministic (s, z)
-    inputs per case, 143,832 output-wire checks total).
+    supplementary functional checks on `REGIME_CASES` (up to 256 deduplicated deterministic (s, z)
+    inputs per case, 246,182 output-wire checks total).
     Returns the total number of (input, output wire) pairs checked; raises AssertionError on any mismatch."""
     if cases is SMALL_CASES:
         cov_rows = branch_coverage_report(cases, PARAMS)
@@ -736,6 +806,9 @@ def small_case_test(cases=SMALL_CASES, regime_cases=None, verbose=False):
                 print(f"  {r['branch']:24s} exh={r['exhaustive_firings']:5d} params={r['params_firings']:6d} cases=[{first_cases}]")
     checked = 0
     for m, D in cases:
+        if (m, D) in CONE_SPLIT_CASES:
+            checked += cone_split_test(m, D)
+            continue
         check_unrank_invariant(m, D)
         subsets = colex_subsets(m, D)
         for s_value, S in enumerate(subsets):
@@ -819,12 +892,26 @@ def point(m, D, w=W):
                 GQ=Q(m, D), GR=GR, kc="perfect", kp="perfect")
 
 
-# The native points this submission declares: for each grid size n = 10^9..10^24, the instance whose padded or
-# copied form has the fewest server work W within S <= 16 n, and the one with the fewest W within the storage cap
-# (31 distinct instances).
-PARAMS = [(16, 5), (20, 7), (23, 5), (23, 9), (27, 11), (29, 5), (29, 7), (32, 13), (33, 9), (35, 15), (36, 9),
-          (36, 15), (40, 17), (41, 11), (41, 17), (43, 13), (45, 19), (46, 13), (51, 15), (52, 23), (53, 17),
-          (53, 23), (56, 17), (56, 25), (60, 19), (61, 27), (64, 21), (65, 29), (66, 21), (70, 23), (74, 25)]
+# The native points this submission declares (proof.md section 6): the parts of the nominated direct sums at
+# n = 10^21 for the storage budgets S <= 4n, 16n and 64n.
+PARAMS = [(60, 23), (58, 23), (55, 21), (57, 25), (11, 5), (7, 3)]
+
+# Nominated direct sums (rules section 5.3) at n = 10^21: (X, a, Y, b) with a*n_X + b*n_Y >= n.
+NOMINATIONS = [("m60D23", 1, "m58D23", 1), ("m55D21", 1, "m57D25", 3), ("m11D5", 29194111726721, "m7D3", 486568528778712)]
+NOMINATION_N = 10 ** 21
+
+
+def point_id(p):
+    return f"m{p['params']['m']}D{p['params']['D']}"
+
+
+def nominations(n=NOMINATION_N):
+    pts = {point_id(p): p for p in native_points()}
+    out = []
+    for x, a, y, b in NOMINATIONS:
+        assert a >= 1 and b >= 1 and a * pts[x]["n0"] + b * pts[y]["n0"] >= n, (x, a, y, b)
+        out.append(dict(n=n, X=x, a=a, Y=y, b=b))
+    return out
 
 
 def native_points(grid_sizes=None, cap=None, w=W):
@@ -867,7 +954,9 @@ def _yukon_entrypoint():
                 "kc": "p" if p["kc"] == "perfect" else str(p["kc"]),
                 "kp": "p" if p["kp"] == "perfect" else str(p["kp"]),
             })
-        print(_json.dumps({"mode": "size", "k": k, "count": len(out), "pts": out}))
+        noms = [{"n": str(d["n"]), "X": d["X"], "a": str(d["a"]), "Y": d["Y"], "b": str(d["b"])}
+                for d in nominations()] if k == 21 else []
+        print(_json.dumps({"mode": "size", "k": k, "count": len(out), "pts": out, "nominations": noms}))
     else:
         raise ValueError(f"unknown mode: {mode}")
 
