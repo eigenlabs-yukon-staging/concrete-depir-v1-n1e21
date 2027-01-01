@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "title": "Starter: Finite-difference two-server PIR (4 KiB records) at n = 10^21",
+  "title": "Pascal routing for parity-ordered nine-position tables at n = 10^21",
   "claims": [
     {
-      "statement": "For every odd D with 3 <= D <= m/2, the two-server finite-difference scheme of proof.md (one 4 KiB record per evaluation point, w = 32768 copies) is perfectly correct and perfectly private, and its per-server quantities and client gate counts match proof.md section 0 and costs.py.",
+      "statement": "For exactly h=898,k=21,n0=1005213550985537905440,w=32768 the single native protocol of proof.md is perfectly private at either server and always correct. The costs given by costs.py are exact, with B and U upper bounds.",
       "evidence": [
         "proof.md",
         "costs.py"
@@ -14,59 +14,59 @@
         "size": "1e21",
         "kind": "theorem",
         "data": {
-          "family": "finite-differences",
-          "variant": "fd-table-4KiB",
-          "params": "integer m, odd integer D, 3 <= D <= m/2, k = 32768",
-          "costs_sha256": "200dd6a9032225ddcfc536803858e793dc9aa6f5ea5b6c5fcd628e9ea6b87b70",
+          "family": "pascal9",
+          "variant": "pascal9-21",
+          "params": "h=898,k=21,n0=1005213550985537905440,w=32768",
+          "costs_sha256": "d23c1a7719a0c6f6c76ecffc0864d40619c1545eed4990db27d58cfe97fe3ea4",
           "headline_point": {
-            "id": "m64D21",
-            "n0": "1347026841696196362240",
+            "id": "pascal9-21",
+            "n0": "1005213550985537905440",
             "s1": [
-              "604462909807314587353088",
-              "184144458889",
-              "184144458889",
-              "6034045628874752",
-              "64",
-              "12642013853569320587329536",
-              "64",
-              "6034045628874752"
+              "999999999999999807422465",
+              "18840520856781078",
+              "18840520856781078",
+              "617283226456995499650",
+              "632281916607677672445",
+              "995510363537945414158472",
+              "402753",
+              "403651"
             ],
             "s2": [
-              "604462909807314587353088",
-              "184144458889",
-              "184144458889",
-              "6034045628874752",
-              "64",
-              "12642013853569320587329536",
-              "64",
-              "6034045628874752"
+              "999999999999999807422465",
+              "18840520856781078",
+              "18840520856781078",
+              "617283226456995499650",
+              "632281916607677672445",
+              "995510363537945414158472",
+              "402753",
+              "403651"
             ],
-            "gq": "55917",
-            "gr": "24136366659957829",
+            "gq": "1300597",
+            "gr": "1210952",
             "kc": "p",
             "kp": "p"
           },
           "conversion": {
             "kind": "pad",
-            "x": "m64D21",
+            "x": "pascal9-21",
             "y": "",
             "a": "1",
             "b": "1"
           },
           "exact_scores": {
-            "W": "6034045628874816",
-            "S": "604462909807314587353088",
-            "C": "6034045628874816",
-            "L": "24136366660013746",
-            "P": "13246476763376635174682624"
+            "S": "999999999999999807422465",
+            "P": "1995510363537945221580937",
+            "W": "1249648104042680036349",
+            "C": "806404",
+            "L": "2511549"
           }
         }
       }
     },
     {
-      "statement": "Server work W = 6034045628874816 at n = 10^21 (pad of m64D21).",
+      "statement": "W = 1249648104042680036349 at n = 10^21 using the pad conversion for pascal9-21.",
       "score": {
-        "numerator": "6034045628874816",
+        "numerator": "1249648104042680036349",
         "denominator": "1"
       },
       "evidence": [
@@ -75,9 +75,9 @@
       ]
     },
     {
-      "statement": "Per-server storage S = 604462909807314587353088 bits at n = 10^21 (pad of m64D21).",
+      "statement": "S = 999999999999999807422465 at n = 10^21 using the pad conversion for pascal9-21.",
       "score": {
-        "numerator": "604462909807314587353088",
+        "numerator": "999999999999999807422465",
         "denominator": "1"
       },
       "evidence": [
@@ -86,9 +86,9 @@
       ]
     },
     {
-      "statement": "Per-server communication C = 6034045628874816 bits at n = 10^21 (pad of m64D21).",
+      "statement": "C = 806404 at n = 10^21 using the pad conversion for pascal9-21.",
       "score": {
-        "numerator": "6034045628874816",
+        "numerator": "806404",
         "denominator": "1"
       },
       "evidence": [
@@ -97,9 +97,9 @@
       ]
     },
     {
-      "statement": "Client work L = 24136366660013746 gates at n = 10^21 (pad of m64D21).",
+      "statement": "L = 2511549 at n = 10^21 using the pad conversion for pascal9-21.",
       "score": {
-        "numerator": "24136366660013746",
+        "numerator": "2511549",
         "denominator": "1"
       },
       "evidence": [
@@ -108,9 +108,9 @@
       ]
     },
     {
-      "statement": "Preprocessing P = 13246476763376635174682624 units at n = 10^21 (pad of m64D21).",
+      "statement": "P = 1995510363537945221580937 at n = 10^21 using the pad conversion for pascal9-21.",
       "score": {
-        "numerator": "13246476763376635174682624",
+        "numerator": "1995510363537945221580937",
         "denominator": "1"
       },
       "evidence": [
@@ -123,7 +123,7 @@
     {
       "id": "run_costs",
       "source": "costs.py",
-      "purpose": "Run starter small_case_test() and emit declared native points in the Docker sandbox.",
+      "purpose": "Check the local polynomial and decoder ranks, compare counts on all twelve-label records and emit the exact native tuple.",
       "input_schema": {
         "type": "object",
         "properties": {
@@ -166,47 +166,47 @@
         "k": 21,
         "pts": [
           {
-            "id": "m64D21",
-            "n0": "1347026841696196362240",
+            "id": "pascal9-21",
+            "n0": "1005213550985537905440",
             "s1": [
-              "604462909807314587353088",
-              "184144458889",
-              "184144458889",
-              "6034045628874752",
-              "64",
-              "12642013853569320587329536",
-              "64",
-              "6034045628874752"
+              "999999999999999807422465",
+              "18840520856781078",
+              "18840520856781078",
+              "617283226456995499650",
+              "632281916607677672445",
+              "995510363537945414158472",
+              "402753",
+              "403651"
             ],
             "s2": [
-              "604462909807314587353088",
-              "184144458889",
-              "184144458889",
-              "6034045628874752",
-              "64",
-              "12642013853569320587329536",
-              "64",
-              "6034045628874752"
+              "999999999999999807422465",
+              "18840520856781078",
+              "18840520856781078",
+              "617283226456995499650",
+              "632281916607677672445",
+              "995510363537945414158472",
+              "402753",
+              "403651"
             ],
-            "gq": "55917",
-            "gr": "24136366659957829",
+            "gq": "1300597",
+            "gr": "1210952",
             "kc": "p",
             "kp": "p"
           }
         ],
         "conversion": {
           "kind": "pad",
-          "x": "m64D21",
+          "x": "pascal9-21",
           "y": "",
           "a": "1",
           "b": "1"
         },
         "claimed_scores": {
-          "W": "6034045628874816",
-          "S": "604462909807314587353088",
-          "C": "6034045628874816",
-          "L": "24136366660013746",
-          "P": "13246476763376635174682624"
+          "S": "999999999999999807422465",
+          "P": "1995510363537945221580937",
+          "W": "1249648104042680036349",
+          "C": "806404",
+          "L": "2511549"
         }
       }
     }
